@@ -39,6 +39,8 @@ public:
      */
     virtual int wheel(int count) override;
 
+    virtual void resetCurrentView(void) override final;
+
     /**
      * @brief Returns the total height of all sub Views
      *

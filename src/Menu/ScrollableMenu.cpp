@@ -1,7 +1,6 @@
 #include "Menu/ScrollableMenu.hpp"
 
 #include "esp_log.h"
-
 #define TAG "ScrollableMenu"
 
 ScrollableMenu::ScrollableMenu(int height) :
@@ -75,4 +74,10 @@ int ScrollableMenu::wheel(int count) {
 
 int ScrollableMenu::getContentHeight(void) {
     return Menu::getHeight();
+}
+
+void ScrollableMenu::resetCurrentView(void) {
+    m_scrollPosition = 0;
+    m_offset = 0;
+    wheel(0);
 }

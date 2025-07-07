@@ -90,7 +90,7 @@ public:
      * @brief Resets the current view to the first item
      *
      */
-    void resetCurrentView(void);
+    virtual void resetCurrentView(void);
 
     /**
      * @brief Returns the number of sub Views in the Menu
