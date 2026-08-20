@@ -51,22 +51,56 @@ int ScrollableMenu::getHeight(void) {
 int ScrollableMenu::wheel(int count) {
     count = Menu::wheel(count);
 
-    if (m_scrollPosition < m_current) {
-        int height = 0;
-        for (size_t i = 0; i <= m_current; i++) {
-            size_t index = m_current - i;
-            height += m_subViews[index]->getHeight();
-            if (height > m_height && index + 1 < m_subViews.size()) {
-                if (m_scrollPosition < index + 1) {
-                    m_scrollPosition = index + 1;
-                    m_offset = m_height - (height - m_subViews[index]->getHeight()) - 1;
-                }
-                break;
-            }
-        }
-    } else if (m_scrollPosition > m_current) {
-        m_scrollPosition = m_current;
+    if (m_subViews.empty() || m_current >= m_subViews.size()) {
+        m_scrollPosition = 0;
         m_offset = 0;
+        return count;
+    }
+
+    int contentHeight = 0;
+    int selectedTop = 0;
+    int selectedBottom = 0;
+
+    for (size_t i = 0; i < m_subViews.size(); i++) {
+        int itemHeight = m_subViews[i]->getHeight();
+        if (i == m_current) {
+            selectedTop = contentHeight;
+            selectedBottom = contentHeight + itemHeight;
+        }
+        contentHeight += itemHeight;
+    }
+
+    int scrollTop = 0;
+    for (size_t i = 0; i < m_scrollPosition && i < m_subViews.size(); i++) {
+        scrollTop += m_subViews[i]->getHeight();
+    }
+    scrollTop -= m_offset;
+
+    if (selectedBottom > scrollTop + m_height) {
+        scrollTop = selectedBottom - m_height;
+    } else if (selectedTop < scrollTop) {
+        scrollTop = selectedTop;
+    }
+
+    int maxScrollTop = contentHeight > m_height ? contentHeight - m_height : 0;
+    if (scrollTop < 0) {
+        scrollTop = 0;
+    } else if (scrollTop > maxScrollTop) {
+        scrollTop = maxScrollTop;
+    }
+
+    int start = 0;
+    m_scrollPosition = 0;
+    m_offset = 0;
+    for (size_t i = 0; i < m_subViews.size(); i++) {
+        int itemHeight = m_subViews[i]->getHeight();
+        if (start + itemHeight > scrollTop) {
+            m_scrollPosition = i;
+            m_offset = start - scrollTop;
+            break;
+        }
+        start += itemHeight;
+        m_scrollPosition = i;
     }
 
     return count;
