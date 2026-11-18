@@ -81,4 +81,9 @@ public:
      *
      */
     virtual void deselect(void) = 0;
+
+    // Discard unfinished interaction and reset focus without saving.
+    virtual void resetInteraction(void) {}
+    // Called only for a fresh navigation, not when returning from a child.
+    virtual void onEnter(void) {}
 };

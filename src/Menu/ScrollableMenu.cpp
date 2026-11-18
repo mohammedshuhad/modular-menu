@@ -77,6 +77,7 @@ int ScrollableMenu::getContentHeight(void) {
 }
 
 void ScrollableMenu::resetCurrentView(void) {
+    Menu::resetCurrentView();
     m_scrollPosition = 0;
     m_offset = 0;
     wheel(0);

@@ -62,3 +62,6 @@ void SliderMenuItem::stopEditing(void) {
 void SliderMenuItem::setTitle(std::string title) {
     m_title = title;
 }
+void SliderMenuItem::cancelEditing(void) {
+    m_data.abort();
+}

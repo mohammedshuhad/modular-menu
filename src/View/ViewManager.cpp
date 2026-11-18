@@ -69,6 +69,8 @@ bool ViewManager::setInitialView(View *view) {
 
 void ViewManager::navigate(View* view) {
     getCurrentView()->deselect();
+    view->resetInteraction();
+    view->onEnter();
     m_viewStack.push_back(view);
     getCurrentView()->select();
 }
@@ -76,6 +78,7 @@ void ViewManager::navigate(View* view) {
 void ViewManager::back(void) {
     if (m_viewStack.size() > 1) {
         getCurrentView()->deselect();
+        getCurrentView()->resetInteraction();
         m_viewStack.pop_back();
         getCurrentView()->select();
     }
@@ -84,6 +87,7 @@ void ViewManager::back(void) {
 void ViewManager::backToRoot(void) {
     while (m_viewStack.size() > 1) {
         getCurrentView()->deselect();
+        getCurrentView()->resetInteraction();
         m_viewStack.pop_back();
         getCurrentView()->select();
     }

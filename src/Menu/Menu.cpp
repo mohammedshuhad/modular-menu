@@ -154,7 +154,13 @@ View* Menu::getCurrentView(void) {
     }
 }
 
+void Menu::resetInteraction(void) {
+    for (auto *view : m_subViews) view->resetInteraction();
+    resetCurrentView();
+}
+
 void Menu::resetCurrentView(void) {
+    if (m_subViews.empty()) { m_current = 0; return; }
     if (m_subViews[m_current]->isSelectable() && m_isSelected) {
         m_subViews[m_current]->deselect();
     }

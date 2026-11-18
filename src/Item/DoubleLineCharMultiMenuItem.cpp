@@ -67,3 +67,7 @@ void DoubleLineCharMultiMenuItem::startEditing(void) {
 void DoubleLineCharMultiMenuItem::stopEditing(void) {
     m_data.commit();
 }
+
+void DoubleLineCharMultiMenuItem::cancelEditing(void) {
+    m_data.abort();
+}

@@ -62,6 +62,8 @@ public:
      *
      */
     virtual void deselect(void) override;
+    virtual void resetInteraction(void) override { m_parent.resetInteraction(); }
+    virtual void onEnter(void) override { m_parent.onEnter(); }
 protected:
     View &m_parent;
 };

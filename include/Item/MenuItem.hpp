@@ -133,6 +133,8 @@ public:
      *
      */
     virtual void stopEditing(void) = 0;
+    virtual void cancelEditing(void) {}
+    virtual void resetInteraction(void) override final;
 protected:
     bool m_isSelectable;
     bool m_isEditable;

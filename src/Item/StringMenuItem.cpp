@@ -52,3 +52,7 @@ void StringMenuItem::stopEditing(void) {
 void StringMenuItem::setAlwaysCommit(void) {
     m_alwaysCommit = true;
 }
+
+void StringMenuItem::cancelEditing(void) {
+    m_data.abort();
+}

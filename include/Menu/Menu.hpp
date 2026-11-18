@@ -3,6 +3,7 @@
 #include "View/View.hpp"
 
 #include <vector>
+#include <functional>
 
 /**
  * @brief View to display multiple sub Views
@@ -63,6 +64,9 @@ public:
      *
      */
     virtual void deselect(void) override;
+    virtual void resetInteraction(void) override;
+    virtual void onEnter(void) override { if (m_onEnter) m_onEnter(); }
+    void setOnEnter(std::function<void()> callback) { m_onEnter = callback; }
 
     /**
      * @brief Adds a new View to the Menu
@@ -144,6 +148,7 @@ protected:
     void swap(size_t a, size_t b);
 
     std::vector<View*> m_subViews;
+    std::function<void()> m_onEnter;
     bool m_isSelected;
     size_t m_current;
 };

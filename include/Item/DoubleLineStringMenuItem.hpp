@@ -54,6 +54,7 @@ public:
      *
      */
     virtual void stopEditing(void) override;
+    virtual void cancelEditing(void) override;
 protected:
     std::string m_title;
     StringMenuData &m_data;

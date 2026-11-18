@@ -51,3 +51,7 @@ void DoubleLineStringMenuItem::startEditing(void) {
 void DoubleLineStringMenuItem::stopEditing(void) {
     m_data.commit();
 }
+
+void DoubleLineStringMenuItem::cancelEditing(void) {
+    m_data.abort();
+}

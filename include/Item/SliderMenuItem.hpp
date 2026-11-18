@@ -55,6 +55,7 @@ public:
      *
      */
     virtual void stopEditing(void) override;
+    virtual void cancelEditing(void) override;
 
     /**
      * @brief Changes the title to display

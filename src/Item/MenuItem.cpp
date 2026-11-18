@@ -77,4 +77,11 @@ void MenuItem::select(void) {
 
 void MenuItem::deselect(void) {
     m_isSelected = false;
+    resetInteraction();
+}
+
+void MenuItem::resetInteraction(void) {
+    m_isEditing = false;
+    m_lastScrollTime = 0;
+    cancelEditing();
 }

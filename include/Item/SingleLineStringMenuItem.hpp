@@ -53,6 +53,7 @@ public:
      *
      */
     virtual void stopEditing(void) override;
+    virtual void cancelEditing(void) override;
 
     /**
      * @brief Make commit be called after every mutate call
